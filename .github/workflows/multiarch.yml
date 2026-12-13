@@ -28,16 +28,13 @@ jobs:
       fail-fast: false
       matrix:
         # exclude the latest version set for use with "include" below
-        postgres: [14, 15, 16, 17]
-        postgis: ['3.5']
+        postgres: [14, 15, 16, 17, 18]
+        postgis: ['3.7']
         latest: [false]
         include:
-        - postgres: 18  # only use the single latest version with "latest: true"
-          postgis: '3.7.0'
+        - postgres: 19  # only use the single latest version with "latest: true"
+          postgis: '3.7'
           latest: true
-        - postgres: '19beta1'
-          postgis: '3.7.0'
-          latest: false
 
     name: Build docker image for ${{ matrix.postgres }}-${{ matrix.postgis }}
 
